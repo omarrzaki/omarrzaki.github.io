@@ -11,8 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const themeToggle = document.getElementById('theme-toggle');
   const html = document.documentElement;
 
-  // Load saved theme or default to light
-  const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
+  // Load saved theme or default to dark
+  const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
   html.setAttribute('data-theme', savedTheme);
   updateThemeIcon(savedTheme);
 
@@ -131,5 +131,43 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+
+  /* -----------------------------------------------------------------------
+     7. Phone Contact Popup
+     ----------------------------------------------------------------------- */
+  const phoneTrigger = document.getElementById('phone-popup-trigger');
+  const phonePopup = document.getElementById('phone-popup');
+  const phoneOverlay = document.getElementById('phone-popup-overlay');
+  const phoneClose = document.getElementById('phone-popup-close');
+
+  if (phoneTrigger && phonePopup) {
+    function openPhonePopup() {
+      phonePopup.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePhonePopup() {
+      phonePopup.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    phoneTrigger.addEventListener('click', openPhonePopup);
+    phoneTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openPhonePopup();
+      }
+    });
+    phoneOverlay.addEventListener('click', closePhonePopup);
+    phoneClose.addEventListener('click', closePhonePopup);
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && phonePopup.classList.contains('active')) {
+        closePhonePopup();
+      }
+    });
+  }
 
 });
